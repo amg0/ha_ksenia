@@ -58,7 +58,7 @@ def test_checks_untracked_banned_filename(tmp_path: Path) -> None:
 
 @pytest.mark.unit
 def test_checks_multiple_packages_without_following_package_symlinks(tmp_path: Path) -> None:
-    """Every real package is checked without traversing a HACS-style directory symlink."""
+    """Every real package is checked without traversing an installed integration's directory symlink."""
     subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True)
     first_source = tmp_path / "custom_components" / "first" / "sensor.py"
     second_source = tmp_path / "custom_components" / "second" / "sensor.py"
@@ -72,7 +72,7 @@ def test_checks_multiple_packages_without_following_package_symlinks(tmp_path: P
         encoding="utf-8",
     )
     linked_source.write_text('raise RuntimeError("must not be scanned")\n', encoding="utf-8")
-    (tmp_path / "custom_components" / "hacs").symlink_to(linked_source.parent, target_is_directory=True)
+    (tmp_path / "custom_components" / "third_party").symlink_to(linked_source.parent, target_is_directory=True)
     subprocess.run(
         ["git", "add", str(first_source.relative_to(tmp_path)), str(second_source.relative_to(tmp_path))],
         cwd=tmp_path,
@@ -89,7 +89,7 @@ def test_checks_multiple_packages_without_following_package_symlinks(tmp_path: P
 
     assert result.returncode == 1
     assert "custom_components/second/sensor.py" in result.stdout
-    assert "custom_components/hacs" not in result.stdout
+    assert "custom_components/third_party" not in result.stdout
     assert "1 architecture finding(s) in 2 file(s)." in result.stdout
 
 
@@ -230,3 +230,30 @@ def test_allows_scoped_device_registry_lookup(tmp_path: Path) -> None:
 
     assert result.returncode == 0
     assert "no architecture findings" in result.stdout
+
+
+@pytest.mark.unit
+def test_accepts_a_fallback_icon_for_a_computed_icon(tmp_path: Path) -> None:
+    """The sanctioned home of a computed icon's default passes, and a rejected icon= points at it."""
+    accepted = _run_checker(
+        tmp_path,
+        "from dataclasses import dataclass\n"
+        "from homeassistant.components.sensor import SensorEntityDescription\n"
+        "@dataclass(frozen=True, kw_only=True)\n"
+        "class MyDescription(SensorEntityDescription):\n"
+        "    fallback_icon: str | None = None\n"
+        'MyDescription(key="x", fallback_icon="mdi:test")\n',
+    )
+    assert accepted.returncode == 0, accepted.stdout
+
+
+@pytest.mark.unit
+def test_a_rejected_icon_names_fallback_icon(tmp_path: Path) -> None:
+    """Whoever hits the rule learns where the default of a computed icon belongs."""
+    result = _run_checker(
+        tmp_path,
+        "from homeassistant.components.sensor import SensorEntityDescription\n"
+        'SensorEntityDescription(key="x", icon="mdi:test")\n',
+    )
+    assert result.returncode == 1
+    assert "fallback_icon=" in result.stdout

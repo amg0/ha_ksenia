@@ -20,35 +20,49 @@ This is a Home Assistant custom integration that was generated from a blueprint 
 
 ## Agent Skills
 
-| Task                                          | Skill                                                                                        | Instructions                                                                                                                     |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Adding or changing entity platforms           | [.agents/skills/ha-entity-platform/SKILL.md](.agents/skills/ha-entity-platform/SKILL.md)     | [.github/instructions/blueprint.entities.instructions.md](.github/instructions/blueprint.entities.instructions.md)               |
-| Adding or changing service actions            | [.agents/skills/ha-service-action/SKILL.md](.agents/skills/ha-service-action/SKILL.md)       | [.github/instructions/blueprint.service_actions.instructions.md](.github/instructions/blueprint.service_actions.instructions.md) |
-| Config flow, options, reauth, or discovery    | [.agents/skills/ha-config-flow/SKILL.md](.agents/skills/ha-config-flow/SKILL.md)             | [.github/instructions/blueprint.config_flow.instructions.md](.github/instructions/blueprint.config_flow.instructions.md)         |
-| Debugging coordinator or runtime failures     | [.agents/skills/ha-coordinator-debug/SKILL.md](.agents/skills/ha-coordinator-debug/SKILL.md) | [.github/instructions/blueprint.coordinator.instructions.md](.github/instructions/blueprint.coordinator.instructions.md)         |
-| Updating translations or icons                | [.agents/skills/ha-translations/SKILL.md](.agents/skills/ha-translations/SKILL.md)           | [.github/instructions/blueprint.translations.instructions.md](.github/instructions/blueprint.translations.instructions.md)       |
-| Designing states, attributes, options, and UI | [.agents/skills/ha-user-experience/SKILL.md](.agents/skills/ha-user-experience/SKILL.md)     | —                                                                                                                                |
-| Writing or fixing tests                       | [.agents/skills/ha-testing/SKILL.md](.agents/skills/ha-testing/SKILL.md)                     | [.github/instructions/blueprint.tests.instructions.md](.github/instructions/blueprint.tests.instructions.md)                     |
-| Auditing integration quality                  | [.agents/skills/ha-quality-review/SKILL.md](.agents/skills/ha-quality-review/SKILL.md)       | —                                                                                                                                |
-| Verifying current Home Assistant APIs         | [.agents/skills/ha-modern-apis/SKILL.md](.agents/skills/ha-modern-apis/SKILL.md)             | —                                                                                                                                |
-| Handling breaking changes                     | [.agents/skills/ha-breaking-changes/SKILL.md](.agents/skills/ha-breaking-changes/SKILL.md)   | —                                                                                                                                |
-| Recording or superseding decisions            | [.agents/skills/blueprint-decisions/SKILL.md](.agents/skills/blueprint-decisions/SKILL.md)   | —                                                                                                                                |
-| Lessons from bugs and corrections             | [.agents/skills/blueprint-lessons/SKILL.md](.agents/skills/blueprint-lessons/SKILL.md)       | —                                                                                                                                |
-| Cutting releases or writing release notes     | [.agents/skills/ha-release/SKILL.md](.agents/skills/ha-release/SKILL.md)                     | —                                                                                                                                |
-| Maintaining blueprint tooling                 | [.agents/skills/blueprint-tooling/SKILL.md](.agents/skills/blueprint-tooling/SKILL.md)       | —                                                                                                                                |
-| Scaffolding an integration from the blueprint | [.agents/skills/blueprint-scaffold/SKILL.md](.agents/skills/blueprint-scaffold/SKILL.md)     | —                                                                                                                                |
-| Importing an existing integration             | [.agents/skills/blueprint-import/SKILL.md](.agents/skills/blueprint-import/SKILL.md)         | —                                                                                                                                |
+| Working on                                             | Procedure                                                                                                                                                                       | Style rules (`.agents/instructions/`)                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| an entity platform or an individual entity             | `haci-entity-platform` (plugin `haci-build`)                                                                                                                                    | `blueprint.entities`, `haci.entities`                                                                |
+| a service action                                       | `haci-service-action` (plugin `haci-build`)                                                                                                                                     | `blueprint.service_actions`, `blueprint.services_yaml`, `haci.service-actions`, `haci.services-yaml` |
+| config flow, options, reauth, reconfigure, discovery   | `haci-config-flow` (plugin `haci-build`)                                                                                                                                        | `blueprint.config_flow`, `haci.config-flow`                                                          |
+| the coordinator, the API client, runtime debugging     | `haci-coordinator-debug` (plugin `haci-build`)                                                                                                                                  | `blueprint.coordinator`, `haci.coordinator`                                                          |
+| the development instance: start, restart, `script/ha`  | [`blueprint-dev-instance`](.agents/skills/blueprint-dev-instance/SKILL.md)                                                                                                      | —                                                                                                    |
+| translations, `icons.json`                             | `haci-translations` (plugin `haci-build`)                                                                                                                                       | `blueprint.translations`, `haci.translations`                                                        |
+| what users see: states, attributes, options, help text | `haci-user-experience` (plugin `haci-build`)                                                                                                                                    | —                                                                                                    |
+| tests                                                  | `haci-testing` (plugin `haci-quality`)                                                                                                                                          | `blueprint.tests`, `haci.tests`                                                                      |
+| repair issues and flows                                | `haci-breaking-changes` (plugin `haci-quality`)                                                                                                                                 | `blueprint.repairs`, `haci.repairs`                                                                  |
+| anything that could break existing installs            | `haci-breaking-changes` (plugin `haci-quality`)                                                                                                                                 | —                                                                                                    |
+| a Quality Scale audit or pre-release review            | `haci-quality-review` (plugin `haci-quality`)                                                                                                                                   | —                                                                                                    |
+| deprecation warnings, verifying an API is current      | `haci-modern-apis` (plugin `haci-quality`)                                                                                                                                      | —                                                                                                    |
+| recording or superseding an architectural decision     | [`blueprint-decisions`](.agents/skills/blueprint-decisions/SKILL.md)                                                                                                            | —                                                                                                    |
+| lessons from bugs and corrections, project skills      | [`blueprint-lessons`](.agents/skills/blueprint-lessons/SKILL.md)                                                                                                                | —                                                                                                    |
+| commit messages, versioning, changelog, release notes  | [`blueprint-release`](.agents/skills/blueprint-release/SKILL.md)                                                                                                                | `blueprint.commit-message`                                                                           |
+| publishing in the Marketplace                          | `haci-marketplace` (plugin `haci-publish`); this repository's release path: [`blueprint-release`](.agents/skills/blueprint-release/SKILL.md#publishing-in-the-marketplace-here) | —                                                                                                    |
+| validation scripts, dependencies, hooks, template sync | [`blueprint-tooling`](.agents/skills/blueprint-tooling/SKILL.md)                                                                                                                | `blueprint.shell`                                                                                    |
+| blueprint changes the template sync cannot deliver     | [`blueprint-update`](.agents/skills/blueprint-update/SKILL.md)                                                                                                                  | —                                                                                                    |
+| `manifest.json`                                        | `haci-config-flow` (plugin `haci-build`)                                                                                                                                        | `blueprint.manifest`, `haci.manifest`                                                                |
+| diagnostics                                            | `haci-coordinator-debug` (plugin `haci-build`)                                                                                                                                  | `blueprint.diagnostics`, `haci.diagnostics`                                                          |
+| any Python, YAML, JSON or Markdown file                | —                                                                                                                                                                               | `blueprint.python`, `.yaml`, `.json`, `.markdown`                                                    |
+| commenting any file, in any syntax                     | —                                                                                                                                                                               | `blueprint.comments`                                                                                 |
+
+Two one-time skills exist for a fresh repository and remove themselves as their final step:
+[`blueprint-scaffold`](.agents/skills/blueprint-scaffold/SKILL.md) (turn the template into an integration for one real
+device) and [`blueprint-import`](.agents/skills/blueprint-import/SKILL.md) (migrate an existing integration in).
 
 ### Agent plugins
 
-Working habits that a developer may want to turn off ship as plugins from
-[ha-custom-integration-skills](https://github.com/jpawlowski/ha-custom-integration-skills), pinned to one tag in
-`.claude/settings.json`, `.github/copilot/settings.json` and `.codex/config.toml`; `script/setup/bootstrap` installs
-them. Interviewing and planning are `haci-grill` and `haci-planning` (plugin `haci-plan`), the review pass is
-`haci-change-review` (`haci-review`), testing is `haci-testing` (`haci-quality`), and backlog triage is
-`haci-issue-triage` with the autonomous `haci-issues` run (`haci-triage`, off by default). A skill's rules reach the
-files they govern as `.agents/instructions/haci.*.instructions.md`, which `script/haci-vendor` copies from the pinned tag
-— never edit them by hand.
+Home Assistant knowledge and working habits that a developer may want to turn off ship as plugins from
+[ha-custom-integration-skills](https://github.com/jpawlowski/ha-custom-integration-skills), pinned to the major tag `v1` in
+`.claude/settings.json`, `.github/copilot/settings.json`, `.codex/config.toml` and the OpenCode catalog URLs in
+`opencode.json`; `script/setup/bootstrap` installs them. Interviewing and planning are `haci-grill` and
+`haci-planning` (plugin `haci-plan`), the review pass is `haci-change-review` (`haci-review`), building is
+`haci-entity-platform`, `haci-service-action`, `haci-config-flow`, `haci-translations`, `haci-user-experience` and
+`haci-coordinator-debug` (`haci-build`), testing, current APIs, breaking changes and the Quality Scale audit are
+`haci-testing`, `haci-modern-apis`, `haci-breaking-changes` and `haci-quality-review` (`haci-quality`), publishing is
+`haci-marketplace` (`haci-publish`), and backlog triage is `haci-issue-triage` with the autonomous `haci-issues` run
+(`haci-triage`, off by default). A skill's rules reach the files they govern as
+`.agents/instructions/haci.*.instructions.md`, which `script/haci-vendor` copies from the release that tag points at,
+and the weekly haci Rules Update pull request keeps current — never edit them by hand.
 A plugin that is turned off leaves its task to the developer's own way of doing it. Those skills know no repository;
 this one gives them:
 
@@ -202,7 +216,7 @@ See `.github/copilot-instructions.md` for detailed documentation strategy.
   no Actions minutes; mark it ready (`gh pr ready`) once `script/lint`, `script/type-check` and `script/test` pass
   locally — that is what starts the checks.
 - Updating a branch from `main`, conflicts, splitting mixed work and stacked pull requests:
-  [`ha-release/references/branches-and-pull-requests.md`](.agents/skills/ha-release/references/branches-and-pull-requests.md).
+  [`blueprint-release/references/branches-and-pull-requests.md`](.agents/skills/blueprint-release/references/branches-and-pull-requests.md).
 - When a task completes and the developer moves on, offer a commit message based on the work done.
 - Format: [Conventional Commits](https://www.conventionalcommits.org/), enforced by the commitlint hook — see
   `.github/instructions/blueprint.commit-message.instructions.md`.
