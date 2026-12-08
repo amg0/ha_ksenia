@@ -120,3 +120,9 @@ script/tests/test_initialize.py
 script/import-overlay
 script/tests/test_import_overlay.py
 .devcontainer/project-feature
+
+# ── Added by script/prune-blueprint ──────────────────────────
+script/blueprint-workspace
+ha-blueprint.code-workspace
+.claude/settings.project.json
+.markdownignore
