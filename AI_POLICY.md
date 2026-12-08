@@ -6,7 +6,7 @@ knowledge to build them.
 
 ## Scope
 
-Home Assistant custom integrations, commonly distributed through the Marketplace or HACS, are community projects. They are not part of
+Home Assistant custom integrations, commonly distributed through the Marketplace, are community projects. They are not part of
 Home Assistant Core and are not automatically subject to the contribution rules of the Open Home Foundation (OHF).
 Core policies may still provide valuable guidance, but this project does not assume that every restriction appropriate
 for Core is also appropriate for an independently maintained community integration.
@@ -44,7 +44,7 @@ that the code is low quality.
 ## Maintainer responsibility
 
 Maintainers are encouraged to understand and oversee as much of their integration as reasonably possible, especially
-when distributing it through the Marketplace or HACS. They remain responsible for honestly documenting what they have and have not
+when distributing it through the Marketplace. They remain responsible for honestly documenting what they have and have not
 reviewed or tested, responding to safety and security concerns, and avoiding unsupported claims about reliability.
 
 Where complete manual review is impractical, stronger indirect safeguards become more important. These include focused
@@ -134,7 +134,7 @@ Home Assistant also runs AI review bots of its own. Their comments are not autho
 
 The Marketplace catalog, [hacs/default](https://github.com/hacs/default), is run by the HACS team, not by OHF, so the
 OHF policy does not govern it; follow that repository's own rules, and see
-[`ha-marketplace`](.agents/skills/ha-marketplace/SKILL.md) for how the submission is prepared.
+`haci-marketplace` for how the submission is prepared.
 
 ## Purpose of this blueprint
 
