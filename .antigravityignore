@@ -1,0 +1,75 @@
+# Dependencies and virtual environments
+node_modules/
+.venv/
+.local/
+
+# Builds and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[codz]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Lockfiles
+uv.lock
+package-lock.json
+
+# Home Assistant local runtime config, logs, and databases
+config/*
+!config/configuration.yaml
+*.log
+*.log.*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# AI agent scratch files and generated outputs
+.agents/scratch/
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+.envrc
+.devcontainer/.env.local
+.pypirc
+*.crt
+*.csr
+*.key
+*.pem
+
+# Binary assets and media
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.webp
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.mp3
+*.mp4
+*.zip
+*.pdf
+
+# OS and editor noise
+.DS_Store
+._*
+Thumbs.db
+[Dd]esktop.ini
+*~
+*.swp

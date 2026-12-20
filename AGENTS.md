@@ -767,6 +767,16 @@ See `.github/copilot-instructions.md` for detailed workflow guidance.
 - For file edits, use `multi_replace_string_in_file` when making multiple changes
 - Terminal commands must always be sequential to see output before next command
 
+## Token Economy & Antigravity Hooks
+
+- **Concise output & minimal diffs:** Keep replies tight and edits scoped to the task; never touch `manifest.json` version (managed by release-please), `.env*`, or `config/.storage/` unless explicitly asked.
+- **Targeted reads:** Do not read files over 300 lines in full (e.g., `custom_components/ksenia/frontend/ksenia-security-card.js`, `AGENTS.md`) — search or read specific line ranges.
+- **Ignore noise:** Dependencies, caches, logs, local DBs, lockfiles, and binary assets are excluded in `.antigravityignore`.
+- **Source-of-truth files:** `custom_components/ksenia/manifest.json` (metadata/runtime deps), `custom_components/ksenia/const.py`, `custom_components/ksenia/data.py`, `pyproject.toml` (Ruff/Pyright/pytest config).
+- **Automated backend Stop hook:** `.agents/hooks.json` runs `.agents/scripts/quality_check.sh` on Stop whenever backend Python files change (`./script/python-check && ./script/type-check && ./script/test`). During iteration, run targeted checks only; avoid re-running the full suite manually at the end of a task. To reproduce a failure, run the failing script directly.
+- **Frontend:** `custom_components/ksenia/frontend/ksenia-security-card.js` is a standalone ES module served directly by Home Assistant — no bundler or frontend build step exists.
+- **Test isolation:** Tests live in `tests/` and use `pytest` / `pytest-homeassistant` fixtures (no external DB or Docker stack).
+
 ## Additional Resources
 
 - [Home Assistant Developer Docs](https://developers.home-assistant.io/) - Primary reference
