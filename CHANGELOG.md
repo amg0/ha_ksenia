@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.2](https://github.com/amg0/ha_ksenia/compare/v0.7.1...v0.7.2) (2026-12-20)
+
+
+### 🎉 What's new
+
+* fix template sync issues ([dc849bd](https://github.com/amg0/ha_ksenia/commit/dc849bdaabdb94016bdc177913e98c3e66408772))
+
+
+### 🐛 Fixed
+
+* **api:** remove homeassistant import from api client ([76eab98](https://github.com/amg0/ha_ksenia/commit/76eab98b5d25760a0ee74d8f4a29f7fb92553ad6))
+
 ## [0.7.1](https://github.com/amg0/ha_ksenia/compare/v0.7.0...v0.7.1) (2026-11-24)
 
 
