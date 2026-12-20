@@ -10,15 +10,13 @@ https://developers.home-assistant.io/docs/api_lib_index
 
 import asyncio
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime, tzinfo
 from enum import StrEnum
 import socket
 from typing import TypedDict
 from xml.etree import ElementTree as ET
 
 import aiohttp
-
-from homeassistant.util import dt as dt_util
 
 
 class AlarmInfo(TypedDict):
@@ -486,12 +484,15 @@ class KseniaLaresApiClient:
         """
         return await self.async_get_zone_descriptions()
 
-    async def async_get_logs(self) -> list[KseniaLog]:
+    async def async_get_logs(self, tzinfo: tzinfo | None = None) -> list[KseniaLog]:
         """
         Fetch system logs from the Ksenia controller.
 
         Retrieves the last 60 log entries from the system and parses them
         into a list of KseniaLog objects.
+
+        Args:
+            tzinfo: Timezone to attach to parsed log timestamps (defaults to UTC).
 
         Returns:
             A list of KseniaLog objects representing system events.
@@ -502,6 +503,7 @@ class KseniaLaresApiClient:
             KseniaLaresApiClientError: For other API errors.
 
         """
+        effective_tz = tzinfo if tzinfo is not None else UTC
         xml_text = await self._api_wrapper(
             url=f"{self._base_url}/xml/log/log60.xml",
         )
@@ -525,10 +527,10 @@ class KseniaLaresApiClient:
             # Parse date (DD/MM/YYYY) and time (HH:MM:SS) into a timezone-aware datetime object
             try:
                 naive_dt = datetime.strptime(f"{date_str} {time_str}", "%d/%m/%Y %H:%M:%S")
-                timestamp = naive_dt.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)
+                timestamp = naive_dt.replace(tzinfo=effective_tz)
             except ValueError:
                 # If parsing fails, use current datetime as fallback
-                timestamp = dt_util.now()
+                timestamp = datetime.now(tz=effective_tz)
 
             logs.append(
                 KseniaLog(

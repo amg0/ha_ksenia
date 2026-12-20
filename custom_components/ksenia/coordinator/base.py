@@ -24,6 +24,7 @@ from custom_components.ksenia.api.client import (
 from custom_components.ksenia.const import LOGGER
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .coordinator_data import KseniaLaresCoordinatorData, KseniaLaresZone
 
@@ -156,7 +157,7 @@ class KseniaLaresDataUpdateCoordinator(DataUpdateCoordinator[KseniaLaresCoordina
         try:
             statuses = await client.async_get_zone_statuses()
             self._partitions_data = await client.async_get_partition_statuses()
-            logs = await client.async_get_logs()
+            logs = await client.async_get_logs(tzinfo=dt_util.DEFAULT_TIME_ZONE)
         except KseniaLaresApiClientAuthenticationError as exception:
             LOGGER.warning("Authentication error during status update - %s", exception)
             raise ConfigEntryAuthFailed(
